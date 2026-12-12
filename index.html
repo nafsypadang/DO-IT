@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>DO IT 💸 — Money & Savings Tracker</title>
+
+  <!-- Meta Tag Wajib agar iPhone & Android membukanya sebagai Aplikasi Mandiri (Full-Screen Tanpa Bar Safari/Chrome) -->
+  <meta name="application-name" content="DO IT">
+  <meta name="apple-mobile-web-app-title" content="DO IT">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" content="#09090b">
+
+  <!-- Ikon Aplikasi Khusus DO IT di Home Screen -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%2309090b'/%3E%3Crect x='24' y='24' width='464' height='464' rx='92' fill='%23a3e635' stroke='%2309090b' stroke-width='20'/%3E%3Ctext x='256' y='250' font-family='sans-serif' font-weight='900' font-size='145' text-anchor='middle' fill='%2309090b'%3EDO%20IT%3C/text%3E%3Ctext x='256' y='385' font-size='105' text-anchor='middle'%3E%F0%9F%92%B8%3C/text%3E%3C/svg%3E">
+  <link id="apple-icon" rel="apple-touch-icon" sizes="180x180" href="">
+
+  <script>
+    // Generate ikon PNG otomatis untuk iPhone Home Screen
+    (function () {
+      try {
+        const c = document.createElement('canvas');
+        c.width = 512;
+        c.height = 512;
+        const ctx = c.getContext('2d');
+        ctx.fillStyle = '#09090b';
+        ctx.fillRect(0, 0, 512, 512);
+        ctx.fillStyle = '#a3e635';
+        ctx.beginPath();
+        ctx.roundRect(24, 24, 464, 464, 96);
+        ctx.fill();
+        ctx.fillStyle = '#09090b';
+        ctx.font = '900 132px system-ui, -apple-system, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('DO IT', 256, 210);
+        ctx.font = '110px system-ui, -apple-system, sans-serif';
+        ctx.fillText('💸', 256, 355);
+        document.getElementById('apple-icon').href = c.toDataURL('image/png');
+      } catch (e) {}
+    })();
+  </script>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: #09090b;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+    /* Layar Loading Sebelum Apps Script Muncul */
+    #splash {
+      position: fixed;
+      inset: 0;
+      background: #09090b;
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      z-index: 10;
+      transition: opacity 0.35s ease;
+    }
+    .logo-box {
+      width: 76px;
+      height: 76px;
+      border-radius: 22px;
+      background: #a3e635;
+      color: #09090b;
+      font-weight: 900;
+      font-size: 26px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 30px rgba(163, 230, 53, 0.35);
+    }
+    .spinner {
+      width: 24px;
+      height: 24px;
+      border: 3px solid rgba(255, 255, 255, 0.2);
+      border-top-color: #a3e635;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    /* Iframe Layar Penuh */
+    iframe {
+      position: fixed;
+      top: env(safe-area-inset-top, 0px);
+      left: 0;
+      width: 100vw;
+      height: calc(100vh - env(safe-area-inset-top, 0px));
+      border: none;
+      background: #f4f4f5;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Splash Screen -->
+  <div id="splash">
+    <div class="logo-box">💸</div>
+    <div style="font-weight: 800; font-size: 18px; letter-spacing: 0.5px;">DO IT</div>
+    <div class="spinner"></div>
+    <div style="font-size: 12px; color: #a1a1aa;">Memuat data keuanganmu...</div>
+  </div>
+
+  <!-- GANTI URL DI BAWAH INI DENGAN URL WEB APP (/exec) APPS SCRIPT KAMU -->
+  <iframe
+    id="app-frame"
+    src="https://script.google.com/macros/s/AKfycbzGA2EIoiMLVnngEvNZVQQrgEqTZWEtJ7G08k-TFzRtJtZ6ZhZ1XvkJ4SOyR2dCsWt2/exec"
+    allow="clipboard-read; clipboard-write"
+    onload="document.getElementById('splash').style.opacity='0'; setTimeout(()=>document.getElementById('splash').remove(), 350);">
+  </iframe>
+
+</body>
+</html>
