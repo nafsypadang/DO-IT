@@ -5,110 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <title>DO IT — Money & Savings Tracker</title>
 
-  <!-- Meta Tag Mode Full-Screen Clean Tanpa Bar Hitam Atas/Bawah -->
+  <!-- Meta Tag Mode Full-Screen Clean (Gradien loading tembus sampai belakang jam iPhone) -->
   <meta name="application-name" content="DO IT">
   <meta name="apple-mobile-web-app-title" content="DO IT">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" content="#f4f4f5">
 
-  <!-- Apple Touch Icon & Favicon Statis (Wajib file PNG asli di repo GitHub agar iOS membacanya) -->
-  <link id="favicon-icon" rel="icon" type="image/png" href="apple-touch-icon.png">
-  <link id="apple-icon" rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-
-  <script>
-    // Generator Ikon Gen Z Y2K Mesh Aura (Full-Bleed Tanpa Border Hitam!)
-    function drawGenZIconCanvas(size) {
-      const c = document.createElement('canvas');
-      c.width = size;
-      c.height = size;
-      const ctx = c.getContext('2d');
-
-      // 1. Full-Bleed Rich Mesh Gradient Background (No black border!)
-      const bgGrad = ctx.createLinearGradient(0, 0, size, size);
-      bgGrad.addColorStop(0, '#0f172a');
-      bgGrad.addColorStop(0.5, '#1e1b4b');
-      bgGrad.addColorStop(1, '#09090b');
-      ctx.fillStyle = bgGrad;
-      ctx.fillRect(0, 0, size, size);
-
-      // 2. Soft Neon Aura Blobs (Electric Lime + Cyber Violet + Sky Cyan)
-      const aura1 = ctx.createRadialGradient(size * 0.2, size * 0.2, 10, size * 0.2, size * 0.2, size * 0.65);
-      aura1.addColorStop(0, 'rgba(163, 230, 53, 0.72)');
-      aura1.addColorStop(1, 'rgba(163, 230, 53, 0)');
-      ctx.fillStyle = aura1;
-      ctx.fillRect(0, 0, size, size);
-
-      const aura2 = ctx.createRadialGradient(size * 0.85, size * 0.82, 10, size * 0.85, size * 0.82, size * 0.65);
-      aura2.addColorStop(0, 'rgba(168, 85, 247, 0.75)');
-      aura2.addColorStop(1, 'rgba(168, 85, 247, 0)');
-      ctx.fillStyle = aura2;
-      ctx.fillRect(0, 0, size, size);
-
-      const aura3 = ctx.createRadialGradient(size * 0.82, size * 0.18, 10, size * 0.82, size * 0.18, size * 0.45);
-      aura3.addColorStop(0, 'rgba(56, 189, 248, 0.45)');
-      aura3.addColorStop(1, 'rgba(56, 189, 248, 0)');
-      ctx.fillStyle = aura3;
-      ctx.fillRect(0, 0, size, size);
-
-      // 3. Y2K 4-Point Chrome Sparkles (Kilau Bintang Gen Z)
-      function drawSparkle(cx, cy, r, color) {
-        ctx.save();
-        ctx.fillStyle = color;
-        ctx.beginPath();
-        ctx.moveTo(cx, cy - r);
-        ctx.quadraticCurveTo(cx, cy, cx + r, cy);
-        ctx.quadraticCurveTo(cx, cy, cx, cy + r);
-        ctx.quadraticCurveTo(cx, cy, cx - r, cy);
-        ctx.quadraticCurveTo(cx, cy, cx, cy - r);
-        ctx.fill();
-        ctx.restore();
-      }
-      drawSparkle(size * 0.78, size * 0.23, size * 0.075, '#ffffff');
-      drawSparkle(size * 0.22, size * 0.76, size * 0.055, '#a3e635');
-      drawSparkle(size * 0.70, size * 0.34, size * 0.035, '#fef08a');
-
-      // 4. Glassmorphism Pill Badge di Atas
-      ctx.save();
-      ctx.translate(size * 0.5, size * 0.26);
-      ctx.rotate(-0.06);
-      ctx.fillStyle = 'rgba(255, 255, 255, 0.14)';
-      ctx.fillRect(-size * 0.26, -size * 0.045, size * 0.52, size * 0.09);
-      ctx.fillStyle = '#a3e635';
-      ctx.font = '800 ' + Math.round(size * 0.046) + 'px system-ui, -apple-system, sans-serif';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillText('⚡ MONEY VAULT', 0, 1);
-      ctx.restore();
-
-      // 5. Bold Gen Z Typography "DO IT." dengan Drop Glow
-      ctx.save();
-      ctx.translate(size * 0.5, size * 0.53);
-      ctx.rotate(-0.05);
-      ctx.shadowColor = 'rgba(163, 230, 53, 0.65)';
-      ctx.shadowBlur = size * 0.07;
-
-      ctx.fillStyle = '#ffffff';
-      ctx.font = 'italic 900 ' + Math.round(size * 0.23) + 'px system-ui, -apple-system, sans-serif';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillText('DO IT.', 0, 0);
-      ctx.restore();
-
-      // 6. Electric Lime Accent Bar & Sub-tag di Bawah
-      ctx.fillStyle = '#a3e635';
-      ctx.fillRect(size * 0.26, size * 0.71, size * 0.48, size * 0.022);
-
-      ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
-      ctx.font = '700 ' + Math.round(size * 0.044) + 'px system-ui, -apple-system, sans-serif';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillText('NAFSYPADANG ✨', size * 0.5, size * 0.80);
-
-      return c;
-    }
-  </script>
+  <!-- Murni memakai file apple-touch-icon.png buatan sendiri di repository GitHub -->
+  <link rel="icon" type="image/png" href="apple-touch-icon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 
   <style>
     * {
@@ -124,7 +31,7 @@
       background-color: #ffffff;
       font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     }
-    /* Layar Loading Lucu Gen Z (Full sampai paling atas layar iPhone!) */
+    /* Layar Loading Lucu Gen Z (Full tembus sampai paling atas layar di belakang jam iPhone) */
     #splash {
       position: fixed;
       inset: 0;
@@ -243,53 +150,9 @@
       border: none;
       background: #f4f4f5;
     }
-    /* Mode Unduh File Ikon (?geticon=1) */
-    #icon-downloader {
-      position: fixed;
-      inset: 0;
-      z-index: 50;
-      background: #09090b;
-      color: #ffffff;
-      display: none;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
-      text-align: center;
-      gap: 16px;
-    }
-    #icon-preview-img {
-      width: 180px;
-      height: 180px;
-      border-radius: 40px;
-      box-shadow: 0 20px 50px rgba(163, 230, 53, 0.35);
-    }
-    .dl-btn {
-      display: inline-block;
-      background: #a3e635;
-      color: #09090b;
-      font-weight: 900;
-      font-size: 14px;
-      padding: 14px 24px;
-      border-radius: 16px;
-      text-decoration: none;
-      margin-top: 8px;
-    }
   </style>
 </head>
 <body>
-
-  <!-- Halaman Khusus Download File PNG Ikon Gen Z (Akses via ?geticon=1) -->
-  <div id="icon-downloader">
-    <img id="icon-preview-img" alt="DO IT Gen Z Icon Preview">
-    <h2 style="font-size: 20px; font-weight: 900;">Logo Gen Z DO IT Siap! ✨</h2>
-    <p style="font-size: 13px; color: #a1a1aa; max-width: 320px; line-height: 1.5;">
-      1. Klik tombol di bawah untuk mengunduh <strong>apple-touch-icon.png</strong>.<br>
-      2. Upload file tersebut ke repository GitHub <strong>nafsypadang/DO-IT</strong>.<br>
-      3. Hapus ikon lama di iPhone, lalu <em>Add to Home Screen</em> ulang!
-    </p>
-    <a id="download-icon-btn" class="dl-btn" download="apple-touch-icon.png" href="#">⬇️ Download apple-touch-icon.png</a>
-  </div>
 
   <!-- Splash Screen Lucu Gen Z -->
   <div id="splash">
@@ -297,7 +160,7 @@
       <span class="sticker-badge">ANTI BONCOS ✨</span>
       <div class="bouncing-money">💸</div>
       <div class="brand-title">DO <span style="color: #65a30d;">IT.</span></div>
-      <div style="font-size: 11px; font-weight: 800; color: #52525b;">Nafsypadang's Money Vault</div>
+      <div style="font-size: 11px; font-weight: 800; color: #52525b;">Nafsypadang ✨</div>
     </div>
 
     <div class="progress-pill">
@@ -333,28 +196,6 @@
       quipIdx = (quipIdx + 1) % genZQuips.length;
       el.textContent = genZQuips[quipIdx];
     }, 1300);
-
-    // Otomatis pasang ikon Gen Z ke tag apple-touch-icon & favicon
-    (function applyGenZIcons() {
-      try {
-        const iconCanvas = drawGenZIconCanvas(180);
-        const iconPng = iconCanvas.toDataURL('image/png');
-        document.getElementById('apple-icon').setAttribute('href', iconPng);
-        document.getElementById('favicon-icon').setAttribute('href', iconPng);
-      } catch (e) {}
-    })();
-
-    // Jika dibuka dengan ?geticon=1, tampilkan halaman unduh apple-touch-icon.png
-    if (window.location.search.includes('geticon=1')) {
-      document.getElementById('splash').style.display = 'none';
-      document.getElementById('app-frame').style.display = 'none';
-      const panel = document.getElementById('icon-downloader');
-      panel.style.display = 'flex';
-      const hiResCanvas = drawGenZIconCanvas(512);
-      const dataUrl = hiResCanvas.toDataURL('image/png');
-      document.getElementById('icon-preview-img').src = dataUrl;
-      document.getElementById('download-icon-btn').href = dataUrl;
-    }
   </script>
 
 </body>
