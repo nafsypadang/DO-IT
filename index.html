@@ -29,20 +29,21 @@
       width: 100%;
       height: 100%;
       overflow: hidden;
+      overscroll-behavior: none;
       background-color: #ffffff;
       font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     }
 
-    /* Layar Loading Lucu Gen Z (Full gradien sampai ke belakang jam & baterai iPhone) */
+    /* Layar Loading Lucu Gen Z (Full gradien sampai ke belakang jam & baterai iPhone maupun garis bawah) */
     #splash {
       position: fixed;
       top: 0;
       left: 0;
       right: 0;
-      bottom: 0;
+      bottom: calc(-1 * env(safe-area-inset-bottom));
       width: 100vw;
-      height: 100vh;
-      height: 100dvh;
+      min-height: 100vh;
+      min-height: -webkit-fill-available;
       background-color: #f4f4f5;
       background-image:
         radial-gradient(at 15% 15%, rgba(163, 230, 53, 0.42) 0px, transparent 55%),
@@ -164,16 +165,16 @@
       z-index: 15;
     }
 
-    /* Iframe aplikasi utama sejajar rapi di bawah jam iPhone & penuh sampai ujung bawah layar */
+    /* Iframe aplikasi utama sejajar rapi di bawah jam iPhone & penuh sampai ujung paling bawah layar */
     iframe {
       position: fixed;
       top: env(safe-area-inset-top);
       left: 0;
       right: 0;
-      bottom: 0;
+      bottom: calc(-1 * env(safe-area-inset-bottom));
       width: 100vw;
-      height: calc(100vh - env(safe-area-inset-top));
-      height: calc(100dvh - env(safe-area-inset-top));
+      height: calc(100vh - env(safe-area-inset-top) + env(safe-area-inset-bottom));
+      min-height: calc(-webkit-fill-available - env(safe-area-inset-top));
       border: none;
       background: #f4f4f5;
       z-index: 10;
@@ -182,7 +183,7 @@
 </head>
 <body>
 
-  <!-- Splash Screen Lucu Gen Z (Menutup penuh dari paling atas layar sampai bawah) -->
+  <!-- Splash Screen Lucu Gen Z (Menutup penuh dari paling atas layar sampai paling bawah) -->
   <div id="splash">
     <div class="genz-sticker-card">
       <span class="sticker-badge">ANTI BONCOS ✨</span>
@@ -204,7 +205,7 @@
   <!-- GANTI URL DI BAWAH INI DENGAN URL WEB APP (/exec) APPS SCRIPT KAMU -->
   <iframe
     id="app-frame"
-    src="https://script.google.com/macros/s/AKfycby_u8OmdMS3k1n0B_Ly1DmvAhsWzqTSgWoo4cSWSF4woJqZXeEZnuA_NYR4IipoCHqT7Q/exec"
+    src="PASTE_URL_WEB_APP_EXEC_KAMU_DISINI"
     allow="clipboard-read; clipboard-write"
     onload="const s=document.getElementById('splash'); s.style.opacity='0'; s.style.transform='scale(1.03)'; setTimeout(()=>s.remove(), 350);">
   </iframe>
