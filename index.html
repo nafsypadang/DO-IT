@@ -62,44 +62,52 @@
         ctx.quadraticCurveTo(cx, cy, cx, cy + r);
         ctx.quadraticCurveTo(cx, cy, cx - r, cy);
         ctx.quadraticCurveTo(cx, cy, cx, cy - r);
-        ctx.closePath();
         ctx.fill();
         ctx.restore();
       }
-      drawSparkle(size * 0.22, size * 0.24, size * 0.065, '#bef264');
-      drawSparkle(size * 0.79, size * 0.26, size * 0.045, '#ffffff');
-      drawSparkle(size * 0.77, size * 0.75, size * 0.055, '#e879f9');
+      drawSparkle(size * 0.78, size * 0.23, size * 0.075, '#ffffff');
+      drawSparkle(size * 0.22, size * 0.76, size * 0.055, '#a3e635');
+      drawSparkle(size * 0.70, size * 0.34, size * 0.035, '#fef08a');
 
-      // 4. Stacked Bold Italic Typography "DO" & "IT" dengan Efek Neon Drop-Glow
+      // 4. Glassmorphism Pill Badge di Atas
       ctx.save();
+      ctx.translate(size * 0.5, size * 0.26);
+      ctx.rotate(-0.06);
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.14)';
+      ctx.fillRect(-size * 0.26, -size * 0.045, size * 0.52, size * 0.09);
+      ctx.fillStyle = '#a3e635';
+      ctx.font = '800 ' + Math.round(size * 0.046) + 'px system-ui, -apple-system, sans-serif';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-
-      // Glow belakang teks
-      ctx.shadowColor = 'rgba(163, 230, 53, 0.65)';
-      ctx.shadowBlur = size * 0.06;
-
-      // Baris Atas: "DO" (Putih Bersih)
-      ctx.fillStyle = '#ffffff';
-      ctx.font = `italic 900 ${Math.round(size * 0.31)}px system-ui, -apple-system, BlinkMacSystemFont, sans-serif`;
-      ctx.fillText('DO', size * 0.48, size * 0.38);
-
-      // Baris Bawah: "IT." (Electric Lime #a3e635)
-      ctx.fillStyle = '#a3e635';
-      ctx.fillText('IT.', size * 0.51, size * 0.65);
+      ctx.fillText('⚡ MONEY VAULT', 0, 1);
       ctx.restore();
+
+      // 5. Bold Gen Z Typography "DO IT." dengan Drop Glow
+      ctx.save();
+      ctx.translate(size * 0.5, size * 0.53);
+      ctx.rotate(-0.05);
+      ctx.shadowColor = 'rgba(163, 230, 53, 0.65)';
+      ctx.shadowBlur = size * 0.07;
+
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'italic 900 ' + Math.round(size * 0.23) + 'px system-ui, -apple-system, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('DO IT.', 0, 0);
+      ctx.restore();
+
+      // 6. Electric Lime Accent Bar & Sub-tag di Bawah
+      ctx.fillStyle = '#a3e635';
+      ctx.fillRect(size * 0.26, size * 0.71, size * 0.48, size * 0.022);
+
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
+      ctx.font = '700 ' + Math.round(size * 0.044) + 'px system-ui, -apple-system, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('NAFSYPADANG ✨', size * 0.5, size * 0.80);
 
       return c;
     }
-
-    (function initIcon() {
-      try {
-        const c = drawGenZIconCanvas(180);
-        const pngDataUrl = c.toDataURL('image/png');
-        const fav = document.getElementById('favicon-icon');
-        if (fav) fav.href = pngDataUrl;
-      } catch (e) {}
-    })();
   </script>
 
   <style>
@@ -107,57 +115,120 @@
       margin: 0;
       padding: 0;
       box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
     }
     html, body {
       width: 100%;
       height: 100%;
       overflow: hidden;
       background-color: #ffffff;
-      font-family: system-ui, -apple-system, sans-serif;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     }
-    /* Layar Loading Sebelum Apps Script Muncul */
+    /* Layar Loading Lucu Gen Z (Neo-Brutalism Sticker + Mesh Aura) */
     #splash {
       position: fixed;
       top: env(safe-area-inset-top);
       left: 0;
       right: 0;
       bottom: 0;
-      background: radial-gradient(circle at 20% 20%, rgba(163, 230, 53, 0.25), transparent 50%),
-                  radial-gradient(circle at 80% 80%, rgba(168, 85, 247, 0.25), transparent 50%),
-                  #09090b;
-      color: #ffffff;
+      background-color: #f4f4f5;
+      background-image:
+        radial-gradient(at 15% 15%, rgba(163, 230, 53, 0.35) 0px, transparent 50%),
+        radial-gradient(at 85% 20%, rgba(168, 85, 247, 0.25) 0px, transparent 50%),
+        radial-gradient(at 50% 85%, rgba(56, 189, 248, 0.28) 0px, transparent 50%);
+      color: #09090b;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 14px;
+      gap: 18px;
+      padding: 24px;
       z-index: 10;
-      transition: opacity 0.35s ease;
+      transition: opacity 0.35s ease, transform 0.35s ease;
     }
-    .logo-box {
-      width: 84px;
-      height: 84px;
-      border-radius: 24px;
-      background: linear-gradient(135deg, #1e1b4b, #09090b);
-      color: #a3e635;
+    .genz-sticker-card {
+      position: relative;
+      background: #ffffff;
+      border: 3px solid #18181b;
+      box-shadow: 6px 6px 0px #18181b;
+      border-radius: 28px;
+      padding: 22px 30px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      transform: rotate(-2deg);
+      animation: floatSticker 2.4s ease-in-out infinite;
+    }
+    .sticker-badge {
+      position: absolute;
+      top: -14px;
+      right: -12px;
+      background: #a3e635;
+      color: #09090b;
+      border: 2.5px solid #18181b;
+      box-shadow: 3px 3px 0px #18181b;
+      font-size: 11px;
+      font-weight: 900;
+      padding: 4px 10px;
+      border-radius: 999px;
+      transform: rotate(8deg);
+    }
+    .bouncing-money {
+      font-size: 40px;
+      line-height: 1;
+      display: inline-block;
+      animation: bounceMoney 0.9s cubic-bezier(0.36, 0.07, 0.19, 0.97) infinite alternate;
+    }
+    .brand-title {
+      font-size: 30px;
       font-weight: 900;
       font-style: italic;
-      font-size: 24px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 0 40px rgba(163, 230, 53, 0.4);
+      letter-spacing: -1px;
+      color: #09090b;
+      line-height: 1;
     }
-    .spinner {
-      width: 24px;
-      height: 24px;
-      border: 3px solid rgba(255, 255, 255, 0.2);
-      border-top-color: #a3e635;
-      border-radius: 50%;
-      animation: spin 0.8s linear infinite;
+    .progress-pill {
+      width: 210px;
+      height: 14px;
+      background: #ffffff;
+      border: 2.5px solid #18181b;
+      box-shadow: 3px 3px 0px #18181b;
+      border-radius: 999px;
+      overflow: hidden;
+      padding: 2px;
     }
-    @keyframes spin {
-      to { transform: rotate(360deg); }
+    .progress-fill {
+      height: 100%;
+      width: 45%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #a3e635, #38bdf8, #c084fc);
+      animation: slideBar 1.4s ease-in-out infinite;
+    }
+    .loading-quip {
+      font-size: 13px;
+      font-weight: 800;
+      color: #18181b;
+      background: #fef08a;
+      border: 2px solid #18181b;
+      box-shadow: 3px 3px 0px #18181b;
+      padding: 6px 14px;
+      border-radius: 999px;
+      text-align: center;
+      max-width: 290px;
+    }
+    @keyframes floatSticker {
+      0%, 100% { transform: rotate(-2deg) translateY(0px); }
+      50% { transform: rotate(1.5deg) translateY(-6px); }
+    }
+    @keyframes bounceMoney {
+      0% { transform: translateY(0px) scale(1); }
+      100% { transform: translateY(-9px) scale(1.12) rotate(6deg); }
+    }
+    @keyframes slideBar {
+      0% { transform: translateX(-85%); width: 55%; }
+      50% { transform: translateX(45%); width: 65%; }
+      100% { transform: translateX(185%); width: 55%; }
     }
     /* Atas sejajar rapi di bawah jam/baterai iPhone (freeze saat scroll), Bawah full sampai ujung layar tanpa bar putih */
     iframe {
@@ -185,31 +256,55 @@
       justify-content: center;
       padding: 24px;
       text-align: center;
-      gap: 18px;
+      gap: 16px;
+    }
+    #icon-preview-img {
+      width: 180px;
+      height: 180px;
+      border-radius: 40px;
+      box-shadow: 0 20px 50px rgba(163, 230, 53, 0.35);
+    }
+    .dl-btn {
+      display: inline-block;
+      background: #a3e635;
+      color: #09090b;
+      font-weight: 900;
+      font-size: 14px;
+      padding: 14px 24px;
+      border-radius: 16px;
+      text-decoration: none;
+      margin-top: 8px;
     }
   </style>
 </head>
 <body>
 
-  <!-- Halaman Khusus Download Ikon PNG Gen Z (Buka dengan ?geticon=1) -->
+  <!-- Halaman Khusus Download File PNG Ikon Gen Z (Akses via ?geticon=1) -->
   <div id="icon-downloader">
-    <div style="font-size: 12px; font-weight: 800; letter-spacing: 1.5px; color: #a3e635;">GEN Z ICON GENERATOR ✨</div>
-    <h2 style="font-size: 20px; font-weight: 900;">Logo Baru DO IT (Tanpa Border Hitam)</h2>
-    <img id="icon-preview-img" alt="Preview Logo DO IT" style="width: 150px; height: 150px; border-radius: 34px; box-shadow: 0 12px 40px rgba(163, 230, 53, 0.35);">
-    <a id="download-icon-btn" download="apple-touch-icon.png"
-      style="background: #a3e635; color: #09090b; font-weight: 900; font-size: 14px; padding: 14px 24px; border-radius: 16px; text-decoration: none; cursor: pointer;">
-      ⬇️ Download apple-touch-icon.png
-    </a>
-    <p style="font-size: 12px; color: #a1a1aa; max-width: 320px; line-height: 1.5;">
-      Setelah ter-download, upload file <strong>apple-touch-icon.png</strong> ini ke repository GitHub <strong>nafsypadang/DO-IT</strong> (sejajar dengan index.html).
+    <img id="icon-preview-img" alt="DO IT Gen Z Icon Preview">
+    <h2 style="font-size: 20px; font-weight: 900;">Logo Gen Z DO IT Siap! ✨</h2>
+    <p style="font-size: 13px; color: #a1a1aa; max-width: 320px; line-height: 1.5;">
+      1. Klik tombol di bawah untuk mengunduh <strong>apple-touch-icon.png</strong>.<br>
+      2. Upload file tersebut ke repository GitHub <strong>nafsypadang/DO-IT</strong>.<br>
+      3. Hapus ikon lama di iPhone, lalu <em>Add to Home Screen</em> ulang!
     </p>
+    <a id="download-icon-btn" class="dl-btn" download="apple-touch-icon.png" href="#">⬇️ Download apple-touch-icon.png</a>
   </div>
 
-  <!-- Splash Screen -->
+  <!-- Splash Screen Lucu Gen Z -->
   <div id="splash">
-    <div class="logo-box">DO IT.</div>
-    <div style="font-size: 11px; font-weight: 800; letter-spacing: 1.5px; color: #a3e635;">MONEY TRACKER ✨</div>
-    <div class="spinner"></div>
+    <div class="genz-sticker-card">
+      <span class="sticker-badge">ANTI BONCOS ✨</span>
+      <div class="bouncing-money">💸</div>
+      <div class="brand-title">DO <span style="color: #65a30d;">IT.</span></div>
+      <div style="font-size: 11px; font-weight: 800; color: #52525b;">Nafsypadang's Money Vault</div>
+    </div>
+
+    <div class="progress-pill">
+      <div class="progress-fill"></div>
+    </div>
+
+    <div id="loading-quip-text" class="loading-quip">Lagi ngitung saldo biar gak boncos... 🧮</div>
   </div>
 
   <!-- GANTI URL DI BAWAH INI DENGAN URL WEB APP (/exec) APPS SCRIPT KAMU -->
@@ -217,10 +312,28 @@
     id="app-frame"
     src="https://script.google.com/macros/s/AKfycbzGA2EIoiMLVnngEvNZVQQrgEqTZWEtJ7G08k-TFzRtJtZ6ZhZ1XvkJ4SOyR2dCsWt2/exec"
     allow="clipboard-read; clipboard-write"
-    onload="document.getElementById('splash').style.opacity='0'; setTimeout(()=>document.getElementById('splash').remove(), 350);">
+    onload="const s=document.getElementById('splash'); s.style.opacity='0'; s.style.transform='scale(1.03)'; setTimeout(()=>s.remove(), 350);">
   </iframe>
 
   <script>
+    // Teks loading lucu berganti-ganti saat menunggu Apps Script siap
+    const genZQuips = [
+      'Lagi ngitung saldo biar gak boncos... 🧮',
+      'Manifesting cuan masuk terus ✨🤑',
+      'Sabar bestie, siapin dompet digital... 💳',
+      'Cek talangan teman yang belum dibayar 👀'
+    ];
+    let quipIdx = 0;
+    const quipInterval = setInterval(() => {
+      const el = document.getElementById('loading-quip-text');
+      if (!el) {
+        clearInterval(quipInterval);
+        return;
+      }
+      quipIdx = (quipIdx + 1) % genZQuips.length;
+      el.textContent = genZQuips[quipIdx];
+    }, 1300);
+
     // Jika dibuka dengan ?geticon=1, tampilkan halaman unduh apple-touch-icon.png
     if (window.location.search.includes('geticon=1')) {
       document.getElementById('splash').style.display = 'none';
