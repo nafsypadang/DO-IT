@@ -13,99 +13,91 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="theme-color" content="#ffffff">
 
-  <!-- Apple Touch Icon & Favicon (Akan diisi PNG Gen Z High-Res dari Canvas) -->
-  <link id="favicon-icon" rel="icon" type="image/png" href="">
-  <link id="apple-icon" rel="apple-touch-icon" sizes="180x180" href="">
+  <!-- Apple Touch Icon & Favicon Statis (Wajib file PNG asli di repo GitHub agar iOS membacanya) -->
+  <link id="favicon-icon" rel="icon" type="image/png" href="apple-touch-icon.png">
+  <link id="apple-icon" rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 
   <script>
-    // Generate Logo Gen Z Aesthetic (Obsidian + Electric Lime + Cyber Violet Glow)
-    // Menggunakan path standar Canvas agar 100% ter-render tajam di semua versi iOS Safari
-    (function generateGenZIcon() {
-      try {
-        const size = 512;
-        const c = document.createElement('canvas');
-        c.width = size;
-        c.height = size;
-        const ctx = c.getContext('2d');
+    // Generator Ikon Gen Z Y2K Mesh Aura (Full-Bleed Tanpa Border Hitam!)
+    function drawGenZIconCanvas(size) {
+      const c = document.createElement('canvas');
+      c.width = size;
+      c.height = size;
+      const ctx = c.getContext('2d');
 
-        // 1. Background Obsidian Gelap
-        ctx.fillStyle = '#09090b';
-        ctx.fillRect(0, 0, size, size);
+      // 1. Full-Bleed Rich Mesh Gradient Background (No black border!)
+      const bgGrad = ctx.createLinearGradient(0, 0, size, size);
+      bgGrad.addColorStop(0, '#0f172a');
+      bgGrad.addColorStop(0.5, '#1e1b4b');
+      bgGrad.addColorStop(1, '#09090b');
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, size, size);
 
-        // 2. Aurora Glow (Lime di kiri atas & Violet di kanan bawah)
-        const glowLime = ctx.createRadialGradient(130, 130, 20, 130, 130, 320);
-        glowLime.addColorStop(0, 'rgba(163, 230, 53, 0.55)');
-        glowLime.addColorStop(1, 'rgba(163, 230, 53, 0)');
-        ctx.fillStyle = glowLime;
-        ctx.fillRect(0, 0, size, size);
+      // 2. Soft Neon Aura Blobs (Electric Lime + Cyber Violet + Sky Cyan)
+      const aura1 = ctx.createRadialGradient(size * 0.2, size * 0.2, 10, size * 0.2, size * 0.2, size * 0.65);
+      aura1.addColorStop(0, 'rgba(163, 230, 53, 0.72)');
+      aura1.addColorStop(1, 'rgba(163, 230, 53, 0)');
+      ctx.fillStyle = aura1;
+      ctx.fillRect(0, 0, size, size);
 
-        const glowViolet = ctx.createRadialGradient(400, 400, 20, 400, 400, 310);
-        glowViolet.addColorStop(0, 'rgba(139, 92, 246, 0.55)');
-        glowViolet.addColorStop(1, 'rgba(139, 92, 246, 0)');
-        ctx.fillStyle = glowViolet;
-        ctx.fillRect(0, 0, size, size);
+      const aura2 = ctx.createRadialGradient(size * 0.85, size * 0.82, 10, size * 0.85, size * 0.82, size * 0.65);
+      aura2.addColorStop(0, 'rgba(168, 85, 247, 0.75)');
+      aura2.addColorStop(1, 'rgba(168, 85, 247, 0)');
+      ctx.fillStyle = aura2;
+      ctx.fillRect(0, 0, size, size);
 
-        // 3. Lingkaran Badge Tengah Electric Lime
+      const aura3 = ctx.createRadialGradient(size * 0.82, size * 0.18, 10, size * 0.82, size * 0.18, size * 0.45);
+      aura3.addColorStop(0, 'rgba(56, 189, 248, 0.45)');
+      aura3.addColorStop(1, 'rgba(56, 189, 248, 0)');
+      ctx.fillStyle = aura3;
+      ctx.fillRect(0, 0, size, size);
+
+      // 3. Y2K 4-Point Chrome Sparkles (Kilau Bintang Gen Z)
+      function drawSparkle(cx, cy, r, color) {
         ctx.save();
+        ctx.fillStyle = color;
         ctx.beginPath();
-        ctx.arc(256, 240, 148, 0, Math.PI * 2);
-        ctx.fillStyle = '#a3e635';
+        ctx.moveTo(cx, cy - r);
+        ctx.quadraticCurveTo(cx, cy, cx + r, cy);
+        ctx.quadraticCurveTo(cx, cy, cx, cy + r);
+        ctx.quadraticCurveTo(cx, cy, cx - r, cy);
+        ctx.quadraticCurveTo(cx, cy, cx, cy - r);
+        ctx.closePath();
         ctx.fill();
-        ctx.lineWidth = 10;
-        ctx.strokeStyle = '#ffffff';
-        ctx.stroke();
         ctx.restore();
+      }
+      drawSparkle(size * 0.22, size * 0.24, size * 0.065, '#bef264');
+      drawSparkle(size * 0.79, size * 0.26, size * 0.045, '#ffffff');
+      drawSparkle(size * 0.77, size * 0.75, size * 0.055, '#e879f9');
 
-        // 4. Ikon Petir / Sparkle Minimalis di Atas Teks
-        ctx.fillStyle = '#09090b';
-        ctx.beginPath();
-        ctx.moveTo(266, 132);
-        ctx.lineTo(234, 182);
-        ctx.lineTo(258, 182);
-        ctx.lineTo(246, 224);
-        ctx.lineTo(282, 172);
-        ctx.lineTo(258, 172);
-        ctx.closePath();
-        ctx.fill();
+      // 4. Stacked Bold Italic Typography "DO" & "IT" dengan Efek Neon Drop-Glow
+      ctx.save();
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
 
-        // 5. Tipografi Bold Modern "DO IT"
-        ctx.fillStyle = '#09090b';
-        ctx.font = 'italic 900 84px system-ui, -apple-system, BlinkMacSystemFont, sans-serif';
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        ctx.fillText('DO IT', 252, 276);
+      // Glow belakang teks
+      ctx.shadowColor = 'rgba(163, 230, 53, 0.65)';
+      ctx.shadowBlur = size * 0.06;
 
-        // 6. Pill Badge "NAFSYPADANG" / "CASHFLOW" di Bawah Lingkaran
-        const pillW = 240;
-        const pillH = 44;
-        const pillX = (size - pillW) / 2;
-        const pillY = 414;
-        const r = 22;
+      // Baris Atas: "DO" (Putih Bersih)
+      ctx.fillStyle = '#ffffff';
+      ctx.font = `italic 900 ${Math.round(size * 0.31)}px system-ui, -apple-system, BlinkMacSystemFont, sans-serif`;
+      ctx.fillText('DO', size * 0.48, size * 0.38);
 
-        ctx.beginPath();
-        ctx.moveTo(pillX + r, pillY);
-        ctx.lineTo(pillX + pillW - r, pillY);
-        ctx.quadraticCurveTo(pillX + pillW, pillY, pillX + pillW, pillY + r);
-        ctx.lineTo(pillX + pillW, pillY + pillH - r);
-        ctx.quadraticCurveTo(pillX + pillW, pillY + pillH, pillX + pillW - r, pillY + pillH);
-        ctx.lineTo(pillX + r, pillY + pillH);
-        ctx.quadraticCurveTo(pillX, pillY + pillH, pillX, pillY + pillH - r);
-        ctx.lineTo(pillX, pillY + r);
-        ctx.quadraticCurveTo(pillX, pillY, pillX + r, pillY);
-        ctx.closePath();
-        ctx.fillStyle = '#18181b';
-        ctx.fill();
-        ctx.lineWidth = 3;
-        ctx.strokeStyle = '#a3e635';
-        ctx.stroke();
+      // Baris Bawah: "IT." (Electric Lime #a3e635)
+      ctx.fillStyle = '#a3e635';
+      ctx.fillText('IT.', size * 0.51, size * 0.65);
+      ctx.restore();
 
-        ctx.fillStyle = '#a3e635';
-        ctx.font = '800 22px system-ui, -apple-system, sans-serif';
-        ctx.fillText('MONEY TRACKER ✨', 256, pillY + pillH / 2 + 1);
+      return c;
+    }
 
+    (function initIcon() {
+      try {
+        const c = drawGenZIconCanvas(180);
         const pngDataUrl = c.toDataURL('image/png');
-        document.getElementById('apple-icon').href = pngDataUrl;
-        document.getElementById('favicon-icon').href = pngDataUrl;
+        const fav = document.getElementById('favicon-icon');
+        if (fav) fav.href = pngDataUrl;
       } catch (e) {}
     })();
   </script>
@@ -126,8 +118,13 @@
     /* Layar Loading Sebelum Apps Script Muncul */
     #splash {
       position: fixed;
-      inset: 0;
-      background: #09090b;
+      top: env(safe-area-inset-top);
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: radial-gradient(circle at 20% 20%, rgba(163, 230, 53, 0.25), transparent 50%),
+                  radial-gradient(circle at 80% 80%, rgba(168, 85, 247, 0.25), transparent 50%),
+                  #09090b;
       color: #ffffff;
       display: flex;
       flex-direction: column;
@@ -138,19 +135,18 @@
       transition: opacity 0.35s ease;
     }
     .logo-box {
-      width: 82px;
-      height: 82px;
-      border-radius: 50%;
-      background: #a3e635;
-      border: 3px solid #ffffff;
-      color: #09090b;
+      width: 84px;
+      height: 84px;
+      border-radius: 24px;
+      background: linear-gradient(135deg, #1e1b4b, #09090b);
+      color: #a3e635;
       font-weight: 900;
       font-style: italic;
-      font-size: 22px;
+      font-size: 24px;
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 0 35px rgba(163, 230, 53, 0.45);
+      box-shadow: 0 0 40px rgba(163, 230, 53, 0.4);
     }
     .spinner {
       width: 24px;
@@ -163,23 +159,55 @@
     @keyframes spin {
       to { transform: rotate(360deg); }
     }
-    /* Iframe 100% Full-Screen Edge-to-Edge Tanpa Bar Atas/Bawah */
+    /* Atas sejajar rapi di bawah jam/baterai iPhone (freeze saat scroll), Bawah full sampai ujung layar tanpa bar putih */
     iframe {
       position: fixed;
-      inset: 0;
+      top: env(safe-area-inset-top);
+      left: 0;
+      right: 0;
+      bottom: 0;
       width: 100vw;
-      height: 100vh;
-      height: 100dvh;
+      height: calc(100vh - env(safe-area-inset-top));
+      height: calc(100dvh - env(safe-area-inset-top));
       border: none;
       background: #f4f4f5;
+    }
+    /* Mode Unduh File Ikon (?geticon=1) */
+    #icon-downloader {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: #09090b;
+      color: #ffffff;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+      gap: 18px;
     }
   </style>
 </head>
 <body>
 
+  <!-- Halaman Khusus Download Ikon PNG Gen Z (Buka dengan ?geticon=1) -->
+  <div id="icon-downloader">
+    <div style="font-size: 12px; font-weight: 800; letter-spacing: 1.5px; color: #a3e635;">GEN Z ICON GENERATOR ✨</div>
+    <h2 style="font-size: 20px; font-weight: 900;">Logo Baru DO IT (Tanpa Border Hitam)</h2>
+    <img id="icon-preview-img" alt="Preview Logo DO IT" style="width: 150px; height: 150px; border-radius: 34px; box-shadow: 0 12px 40px rgba(163, 230, 53, 0.35);">
+    <a id="download-icon-btn" download="apple-touch-icon.png"
+      style="background: #a3e635; color: #09090b; font-weight: 900; font-size: 14px; padding: 14px 24px; border-radius: 16px; text-decoration: none; cursor: pointer;">
+      ⬇️ Download apple-touch-icon.png
+    </a>
+    <p style="font-size: 12px; color: #a1a1aa; max-width: 320px; line-height: 1.5;">
+      Setelah ter-download, upload file <strong>apple-touch-icon.png</strong> ini ke repository GitHub <strong>nafsypadang/DO-IT</strong> (sejajar dengan index.html).
+    </p>
+  </div>
+
   <!-- Splash Screen -->
   <div id="splash">
-    <div class="logo-box">⚡DO IT</div>
+    <div class="logo-box">DO IT.</div>
     <div style="font-size: 11px; font-weight: 800; letter-spacing: 1.5px; color: #a3e635;">MONEY TRACKER ✨</div>
     <div class="spinner"></div>
   </div>
@@ -191,6 +219,20 @@
     allow="clipboard-read; clipboard-write"
     onload="document.getElementById('splash').style.opacity='0'; setTimeout(()=>document.getElementById('splash').remove(), 350);">
   </iframe>
+
+  <script>
+    // Jika dibuka dengan ?geticon=1, tampilkan halaman unduh apple-touch-icon.png
+    if (window.location.search.includes('geticon=1')) {
+      document.getElementById('splash').style.display = 'none';
+      document.getElementById('app-frame').style.display = 'none';
+      const panel = document.getElementById('icon-downloader');
+      panel.style.display = 'flex';
+      const hiResCanvas = drawGenZIconCanvas(512);
+      const dataUrl = hiResCanvas.toDataURL('image/png');
+      document.getElementById('icon-preview-img').src = dataUrl;
+      document.getElementById('download-icon-btn').href = dataUrl;
+    }
+  </script>
 
 </body>
 </html>
