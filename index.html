@@ -18,6 +18,16 @@
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=3dchrome">
   <link rel="apple-touch-icon-precomposed" href="apple-touch-icon.png?v=3dchrome">
 
+  <script>
+    function hideSplashScreen() {
+      const s = document.getElementById('splash');
+      if (!s) return;
+      s.style.opacity = '0';
+      s.style.transform = 'scale(1.03)';
+      setTimeout(() => s.remove(), 350);
+    }
+  </script>
+
   <style>
     * {
       margin: 0;
@@ -28,16 +38,16 @@
 
     html {
       width: 100%;
-      height: 100%;
+      height: calc(100% + env(safe-area-inset-bottom));
+      min-height: calc(100vh + env(safe-area-inset-bottom));
       background-color: #f4f4f5;
       overscroll-behavior: none;
     }
 
     body {
       width: 100%;
-      height: 100%;
-      min-height: 100vh;
-      min-height: -webkit-fill-available;
+      height: calc(100% + env(safe-area-inset-bottom));
+      min-height: calc(100vh + env(safe-area-inset-bottom));
       margin: 0;
       padding: 0;
       overflow: hidden;
@@ -50,17 +60,17 @@
       font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, sans-serif;
     }
 
-    /* Splash Screen Gen Z: 100% Full Edge-to-Edge sampai belakang Home Indicator & Notch */
+    /* Splash Screen Gen Z: Tembus sampai ke bawah Home Indicator fisik iPhone */
     #splash {
       position: fixed;
       top: 0;
       left: 0;
       right: 0;
-      bottom: 0;
-      width: 100%;
-      height: 100%;
+      bottom: calc(-1 * env(safe-area-inset-bottom));
+      width: 100vw;
+      height: calc(100vh + env(safe-area-inset-bottom));
       padding-top: env(safe-area-inset-top);
-      padding-bottom: env(safe-area-inset-bottom);
+      padding-bottom: calc(env(safe-area-inset-bottom) * 2);
       padding-left: 24px;
       padding-right: 24px;
       background-color: #f4f4f5;
@@ -184,15 +194,15 @@
       pointer-events: none;
     }
 
-    /* Shell utama mengalir penuh dari bawah notch sampai ujung bawah layar fisik HP */
+    /* Shell utama mengalir penuh dari bawah notch sampai tembus belakang Home Indicator iPhone */
     .app-shell {
       position: fixed;
       top: env(safe-area-inset-top);
       left: 0;
       right: 0;
-      bottom: 0;
-      width: 100%;
-      height: calc(100% - env(safe-area-inset-top));
+      bottom: calc(-1 * env(safe-area-inset-bottom));
+      width: 100vw;
+      height: calc(100vh - env(safe-area-inset-top) + env(safe-area-inset-bottom));
       overflow: hidden;
       -webkit-overflow-scrolling: touch;
     }
@@ -232,7 +242,7 @@
     <!-- GANTI URL DI BAWAH INI DENGAN URL WEB APP (/exec) APPS SCRIPT KAMU -->
     <iframe
       id="app-frame"
-      src="https://script.google.com/macros/s/AKfycbyae17yraYzZ3bskfFBlyh_8BzbFjTXwFoX4lr_hpYxaaU95TEttt8VB7uHohK_906Szg/exec?v=2"
+      src="https://script.google.com/macros/s/AKfycbyae17yraYzZ3bskfFBlyh_8BzbFjTXwFoX4lr_hpYxaaU95TEttt8VB7uHohK_906Szg/exec"
       allow="clipboard-read; clipboard-write"
       onload="hideSplashScreen()">
     </iframe>
@@ -255,14 +265,6 @@
       quipIdx = (quipIdx + 1) % genZQuips.length;
       el.textContent = genZQuips[quipIdx];
     }, 1300);
-
-    function hideSplashScreen() {
-      const s = document.getElementById('splash');
-      if (!s) return;
-      s.style.opacity = '0';
-      s.style.transform = 'scale(1.03)';
-      setTimeout(() => s.remove(), 350);
-    }
 
     // Fallback otomatis jika jaringan lambat agar splash tetap hilang mulus
     setTimeout(hideSplashScreen, 7000);
